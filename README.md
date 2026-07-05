@@ -28,9 +28,20 @@ OPENAI_API_KEY=your_api_key_here
 
 ## Run
 
+Manual function-calling version:
+
 ```bash
 python main.py
 ```
+
+Agents SDK version:
+
+```bash
+python main.py --agent sdk
+```
+
+The manual version uses an agent harness I built myself. 
+The SDK version uses the OpenAI Agents SDK.
 
 Example prompts:
 
