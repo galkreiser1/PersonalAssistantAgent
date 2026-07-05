@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from task_agent import TaskAgent
+from typing import Protocol
 
 
 EXIT_COMMANDS = {"exit", "quit", "q"}
@@ -8,8 +8,13 @@ GRAY = "\033[90m"
 RESET = "\033[0m"
 
 
+class TaskAgentProtocol(Protocol):
+    def answer(self, user_input: str) -> str:
+        ...
+
+
 class TaskCli:
-    def __init__(self, task_agent: TaskAgent) -> None:
+    def __init__(self, task_agent: TaskAgentProtocol) -> None:
         self.task_agent = task_agent
 
     def run(self) -> None:
